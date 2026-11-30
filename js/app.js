@@ -761,7 +761,7 @@ h += tripleRow(    "Esha",      "Night Prayer",    eshaStart,   eshaAzaan,   esh
               <span class="p-name">Next New Moon</span>
             </div>
             <div class="t-box" style="text-align: right; padding-right: 15px; justify-content: center;">
-              <span class="tim" style="font-size: 1rem; color: var(--primary);">${d.nextNewMoon || 'N/A'} ${d.nextIslamicMonth || 'N/A'}</span> 
+              <span class="tim" style="font-size: 1rem; color: var(--primary);"> ${d.nextIslamicMonth || 'N/A'} ${d.nextNewMoon || 'N/A'}</span> 
             </div>
          </div>
          
