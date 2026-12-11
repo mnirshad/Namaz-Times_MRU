@@ -768,18 +768,58 @@ h += tripleRow(    "Esha",      "Night Prayer",    eshaStart,   eshaAzaan,   esh
     
   `;
 
+/*      
+        if (d.events && d.events.length > 0) {
+          h += `<div style="margin-top: 20px; padding: 18px; background: white; border-radius: 20px; box-shadow: 4px 4px 10px var(--shadow-dark);">`;
+          h += `<div style="font-size: 0.7rem; color: var(--primary); font-weight: 900; text-transform: uppercase; border-bottom: 2px solid var(--bg); margin-bottom: 12px; padding-bottom: 5px;">IMPORTANT DATES in ${d.hijriMonth}</div>`;
+          d.events.forEach(ev => {
+            h += `<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f2f7f7; font-size: 0.8rem;">
+                <span style="font-weight: 900; color: var(--primary);">${ev.day}</span>
+                <span>${ev.detail}</span>
+              </div>`;
+          });
+          h += `</div>`;
+        }
+        document.getElementById('content').innerHTML = h;
+*/
+
   if (d.events && d.events.length > 0) {
     h += `<div style="margin-top: 20px; padding: 18px; background: white; border-radius: 20px; box-shadow: 4px 4px 10px var(--shadow-dark);">`;
     h += `<div style="font-size: 0.7rem; color: var(--primary); font-weight: 900; text-transform: uppercase; border-bottom: 2px solid var(--bg); margin-bottom: 12px; padding-bottom: 5px;">IMPORTANT DATES in ${d.hijriMonth}</div>`;
+
+    const hijriAnchor = localStorage.getItem("hijriAnchorGregorian");
+    const anchorDate = hijriAnchor ? new Date(hijriAnchor + "T00:00:00") : null;
+
     d.events.forEach(ev => {
+      let gregorianDate = "";
+
+      const eventDay = parseInt(ev.day, 10);
+
+      if (anchorDate && !isNaN(anchorDate.getTime()) && eventDay > 0) {
+        const eventDate = new Date(anchorDate);
+        eventDate.setDate(eventDate.getDate() + eventDay - 1);
+
+        gregorianDate = eventDate.toLocaleDateString("en-GB", {
+          day: "numeric",
+          month: "short"
+        });
+      }
+
+      const displayDay = gregorianDate
+        ? `${ev.day} - ${gregorianDate}`
+        : ev.day;
+
       h += `<div style="display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid #f2f7f7; font-size: 0.8rem;">
-          <span style="font-weight: 900; color: var(--primary);">${ev.day}</span>
+          <span style="font-weight: 900; color: var(--primary);">${displayDay}</span>
           <span>${ev.detail}</span>
         </div>`;
     });
+
     h += `</div>`;
   }
   document.getElementById('content').innerHTML = h;
+
+      
 }
 
 function openLocation(){
