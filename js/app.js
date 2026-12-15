@@ -464,7 +464,15 @@ async function checkHijriSettings() {
         }
 
         console.log("New Hijri settings detected.");
-
+     
+      // Moon-sighted date → first Gregorian day of new Hijri month
+      const firstDayStr = getFirstHijriDayFromMoonDate(settings.moonSighted);
+      
+      if (!firstDayStr) {
+          console.error("Invalid Moon Sighted Date:", settings.moonSighted);
+          return;
+      }
+ /*    
         // Moon-sighted date → first day of new Hijri month is next Gregorian day
         const firstDay = new Date(settings.moonSighted + "T00:00:00");
         firstDay.setDate(firstDay.getDate() + 1);
@@ -474,6 +482,7 @@ async function checkHijriSettings() {
             String(firstDay.getMonth() + 1).padStart(2, "0") + "-" +
             String(firstDay.getDate()).padStart(2, "0");
 
+   */       
         const newHijriAnchor =
             "1 " + settings.hijriMonthName + " " + settings.hijriYear;
 
