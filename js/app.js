@@ -413,9 +413,11 @@ async function checkForUpdates() {
                 localStorage.setItem( YEAR_CACHE_KEY, JSON.stringify({ lastSync: Date.now(), data: latest
                     })
                 );            
+/* removed temporarily to check hijri anchor dates- thur 17 Dec 2026 : 11:10
                 // 🔥 IMPORTANT: reset Hijri anchor to the new official date
                 localStorage.setItem("hijriAnchorGregorian", getLocalDateString() );            
-                localStorage.setItem("hijriAnchorString", latest.hijri);            
+                localStorage.setItem("hijriAnchorString", latest.hijri);  
+*/
                 // Update in-memory copy
                 yearData = latest;
             
