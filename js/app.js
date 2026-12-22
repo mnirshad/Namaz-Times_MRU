@@ -681,9 +681,9 @@ function renderDayData(d = yearData, targetDateObj = new Date()) {
     const maghribAzaan = maghribStart;
     const maghribJamaat = "---";
     const eshaStart = adjustTime(r[13], offset);
-    const eshaAzaan = r[14];
+    let eshaAzaan = r[14];
             if (eshaStart >= eshaAzaan) {
-                eshaAzaan = adjustTime(r[14], 2);  }
+                eshaAzaan = adjustTime(eshaStart, 2);  }
       
     const eshaJamaat = r[15];
     // -------------------------------------------------
