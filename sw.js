@@ -1,5 +1,5 @@
 
-const CACHE_NAME = `namaz-times-V87.10 esha Azan Adjt`;
+const CACHE_NAME = `namaz-times-V94.0`;
 
 const ASSETS_TO_CACHE = [
   './',
